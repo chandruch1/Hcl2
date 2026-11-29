@@ -15,4 +15,5 @@ export class Auth {
     adminLogin(data:AdminLogindto) : Observable<AdminLoginResponseDto>{
         return this.http.post<AdminLoginResponseDto>(`${this.Url}/User-login`,data);
     }
+    
 }

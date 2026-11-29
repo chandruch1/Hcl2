@@ -19,4 +19,7 @@ export class Hotel {
     UpdateHotel(id:number, Hotel : UpdateHotelDto) : Observable<any>{
         return this.http.put<any>(`${this.apiUrl}/update-hotel/${id}`,Hotel);
     }
+    DeleteHotel(id:number) : Observable<any>{
+        return this.http.delete<any>(`${this.apiUrl}/${id}`);
+    }
 }

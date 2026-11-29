@@ -50,6 +50,22 @@ export class ListHotels {
     this.LoadHotels();
   }
 
+  DeleteHotel(id:number){
+    console.log(`Deleteion is clicked`);
+    alert(`Are you Sure to delete`)
+    this.HotelService.DeleteHotel(id).subscribe({
+      next : (Response)=>{
+        alert(`Deletion Succesfully`);
+        this.LoadHotels();
+        console.log(`Deleted Sucessfully : ` , Response);
+        
+      },
+      error : (err)=>{
+        alert(`Deletion Failed`);
+      }
+    });
+  }
+
   LoadHotels() : void {
     this.HotelService.ListHotels().subscribe({
       next : (Response)=>{
