@@ -45,20 +45,25 @@ public class HotelController(IHotelService _service) : ControllerBase
         var Hotel = await _service.GetHotelById(id);
         return Ok(Hotel);
     }
-    [HttpPut("update-hotel/{id}")]
+    [HttpPut("update-hotel/{id:int}")]
     public async Task<IActionResult> UpdateHotel([FromRoute] int id,[FromBody] UpdateHoteldto dto)
     {
-        var hotel = await _service.GetHotelById(id);
-        if (hotel == null)
+        var result = await _service.UpdateHotelAsync(id, dto);
+        if  (result == null)
         {
-            return NotFound(new{Message="Hotel Not Found"});
+            return NotFound(new {Message = "Hotel Not Found"});
         }
-        var result = await _service.UpdateHotelAsync(id, hotel);
-        if(result == null)
+        return Ok(result);
+    }
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> DeleteHotel([FromRoute] int id)
+    {
+        var result = await _service.DeleteHotelAsync(id);
+        if  (!result)
         {
-            return NotFound(new{Message="Hotel Not Found"});
+            return NotFound(new {Message="Hotel not Available in Database"});
         }
-        return Ok(hotel);
+        return Ok(new{ Message="Hotel deleted Sucessfully"});
     }
 }
 

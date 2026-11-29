@@ -1,3 +1,4 @@
+using System.Threading.Tasks.Dataflow;
 using Hotelmanagement.api.DTOs;
 using Hotelmanagement.api.Model;
 using Hotelmanagement.api.Repositories.Interfaces;
@@ -27,18 +28,17 @@ public class HotelService (IHotelRepo _repo): IHotelService
         var Hotel = await _repo.GetHotelById(id);
         return Hotel;
     }
-    public async Task<Hotel> UpdateHotelAsync(int id,Hotel UpdatedHotel)
+    public async Task<Hotel?> UpdateHotelAsync(int id,UpdateHoteldto dto)
     {
-        var hotel = new Hotel
+        return await _repo.UpdateHotelAsync(id,dto);
+    }
+    public async Task<bool> DeleteHotelAsync(int id)
+    {
+        var Hotel = await GetHotelById(id);
+        if (Hotel == null)
         {
-            HotelAddress = UpdatedHotel.HotelAddress,
-            HotelMail = UpdatedHotel.HotelMail,
-            HotelName = UpdatedHotel.HotelName,
-            HotelPhoneNo = UpdatedHotel.HotelPhoneNo,
-            AvailableRooms = UpdatedHotel.AvailableRooms,
-            TotalRooms = UpdatedHotel.TotalRooms,
-            OwnerName = UpdatedHotel.OwnerName
-        };
-        return await _repo.UpdateHotelAsync(hotel);
+           return false;
+        }
+        return await _repo.DeleteHotelAsync(Hotel);
     }
 }

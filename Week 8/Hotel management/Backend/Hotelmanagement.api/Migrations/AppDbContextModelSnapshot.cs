@@ -39,7 +39,7 @@ namespace Hotelmanagement.api.Migrations
 
                     b.Property<string>("HotelMail")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("HotelName")
                         .IsRequired()
@@ -56,6 +56,9 @@ namespace Hotelmanagement.api.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("HotelId");
+
+                    b.HasIndex("HotelMail")
+                        .IsUnique();
 
                     b.ToTable("Hotels");
                 });

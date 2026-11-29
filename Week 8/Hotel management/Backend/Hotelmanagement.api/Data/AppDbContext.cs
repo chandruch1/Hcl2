@@ -32,6 +32,7 @@ public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
             entity.HasKey(h => h.HotelId);
             entity.Property(h => h.HotelName).IsRequired();
             entity.Property(h => h.HotelMail).IsRequired();
+            entity.HasIndex(h=>h.HotelMail).IsUnique();
             entity.Property(h => h.HotelAddress).IsRequired();
             entity.Property(h=>h.HotelPhoneNo).IsRequired();
         });

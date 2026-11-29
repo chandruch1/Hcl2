@@ -10,5 +10,6 @@ public interface IHotelService
     Task<bool> IsExsist(string email);
     Task<Hotel?> AddHotelAsync(Hotel hotel);
     Task<Hotel?> GetHotelById(int id);
-    Task<Hotel> UpdateHotelAsync(int id, Hotel UpdatedHotel);
+    Task<Hotel> UpdateHotelAsync(int id, UpdateHoteldto dto);
+    Task<bool> DeleteHotelAsync(int id);
 }
