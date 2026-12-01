@@ -1,9 +1,11 @@
 using System.Reflection.Metadata.Ecma335;
 using Hotelmanagement.api.Data;
 using Hotelmanagement.api.DTOs;
+using Hotelmanagement.api.Model;
 using Hotelmanagement.api.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.Query;
 using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
 
 namespace Hotelmanagement.api.Controllers;
@@ -40,7 +42,7 @@ public class AuthController : ControllerBase
         return Ok(new
         {
             Token = token,
-            UserMail = dto.Email,
+            Role = user.Role.ToString()
         });
     }
     [HttpPost("customer-Register")]

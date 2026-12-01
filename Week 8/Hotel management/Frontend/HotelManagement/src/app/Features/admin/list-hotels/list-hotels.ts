@@ -1,9 +1,10 @@
-import { Component, inject, signal ,OnInit } from '@angular/core';
+import { Component, inject, signal ,OnInit, computed } from '@angular/core';
 import { Hotel } from '../../../services/shared/hotel';
 import { FormsModule } from '@angular/forms';
 import { SafeResourceUrl } from '@angular/platform-browser';
 import { RouterOutlet } from '@angular/router';
 import { AddHotel } from '../add-hotel/add-hotel';
+import { Dashboard } from '../dashboard/dashboard';
 
 export interface HotelsDto {
   hotelId: number;
@@ -48,7 +49,7 @@ export interface UpdateHotelDto{
 }
 
 @Component({
-  imports: [FormsModule, AddHotel],
+  imports: [FormsModule, AddHotel, Dashboard],
   selector: 'app-list-hotels',
   styleUrl: './list-hotels.css',
   templateUrl: './list-hotels.html',
@@ -60,6 +61,7 @@ export class ListHotels {
   SelectedHotel : HotelsDto | null = null;
   SelectedViewHotel : HotelsDto | null = null;
   ViewPopup = false;
+
 
   ViewHotel (Hotel : HotelsDto) : void{
     this.SelectedViewHotel = Hotel;

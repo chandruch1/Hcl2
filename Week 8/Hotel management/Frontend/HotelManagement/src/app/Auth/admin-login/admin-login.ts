@@ -11,7 +11,8 @@ export interface AdminLogindto{
 }
 
 export interface AdminLoginResponseDto{
-  token : string
+  token : string,
+  role : string
 }
 
 @Component({
@@ -50,7 +51,9 @@ export class AdminLogin {
       next : (Response)=>{
         this.TokenService.saveSession(Response);
         alert (`login succesfully`);
-        this.Router.navigate(['admin']);
+        if(Response.role==="Admin"){
+          this.Router.navigate(['admin']);
+        }
       },
       error : (err)=>{
         console.log(`error: ${err}`)

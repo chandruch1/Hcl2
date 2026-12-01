@@ -7,9 +7,11 @@ import { AdminLoginResponseDto } from '../Auth/admin-login/admin-login';
 export class Token {
 
   private tokenKey = 'token';
+  private Role = 'role';
 
   saveSession(response: AdminLoginResponseDto): void {
     sessionStorage.setItem(this.tokenKey, response.token);
+    sessionStorage.setItem(this.Role,response.role);
   }
 
   getToken(): string | null {

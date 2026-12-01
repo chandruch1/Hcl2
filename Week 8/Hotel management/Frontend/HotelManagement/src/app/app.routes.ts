@@ -33,6 +33,11 @@ export const routes: Routes = [
 
     children: [
       {
+        path : 'dashboard',
+        loadComponent : ()=>
+          import('./Features/admin/dashboard/dashboard').then(m=>m.Dashboard)
+      },
+      {
         path: 'list-hotels',
         loadComponent: () =>
           import('./Features/admin/list-hotels/list-hotels')
@@ -41,7 +46,7 @@ export const routes: Routes = [
 
       {
         path: '',
-        redirectTo: 'list-hotels',
+        redirectTo: 'dashboard',
         pathMatch: 'full'
       }
     ]
