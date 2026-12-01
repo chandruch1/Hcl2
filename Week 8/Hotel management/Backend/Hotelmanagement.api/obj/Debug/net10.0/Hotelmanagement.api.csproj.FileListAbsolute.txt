@@ -169,3 +169,11 @@ C:\Users\CHANDRU\OneDrive\Desktop\Hcl 2\Week 8\Hotel management\Backend\Hotelman
 C:\Users\CHANDRU\OneDrive\Desktop\Hcl 2\Week 8\Hotel management\Backend\Hotelmanagement.api\obj\Debug\net10.0\Hotelmanagement.api.genruntimeconfig.cache
 C:\Users\CHANDRU\OneDrive\Desktop\Hcl 2\Week 8\Hotel management\Backend\Hotelmanagement.api\obj\Debug\net10.0\ref\Hotelmanagement.api.dll
 C:\Users\CHANDRU\OneDrive\Desktop\Hcl 2\Week 8\Hotel management\Backend\Hotelmanagement.api\obj\Debug\net10.0\Hotelmanagement.api.sourcelink.json
+C:\Users\CHANDRU\.copilot\session-state\a9da5d4a-2f48-48a4-86f0-269290b46d29\files\backend-build\appsettings.Development.json
+C:\Users\CHANDRU\.copilot\session-state\a9da5d4a-2f48-48a4-86f0-269290b46d29\files\backend-build\appsettings.json
+C:\Users\CHANDRU\.copilot\session-state\a9da5d4a-2f48-48a4-86f0-269290b46d29\files\backend-build\Hotelmanagement.api.staticwebassets.endpoints.json
+C:\Users\CHANDRU\.copilot\session-state\a9da5d4a-2f48-48a4-86f0-269290b46d29\files\backend-build\Hotelmanagement.api.exe
+C:\Users\CHANDRU\.copilot\session-state\a9da5d4a-2f48-48a4-86f0-269290b46d29\files\backend-build\Hotelmanagement.api.deps.json
+C:\Users\CHANDRU\.copilot\session-state\a9da5d4a-2f48-48a4-86f0-269290b46d29\files\backend-build\Hotelmanagement.api.runtimeconfig.json
+C:\Users\CHANDRU\.copilot\session-state\a9da5d4a-2f48-48a4-86f0-269290b46d29\files\backend-build\Hotelmanagement.api.dll
+C:\Users\CHANDRU\.copilot\session-state\a9da5d4a-2f48-48a4-86f0-269290b46d29\files\backend-build\Hotelmanagement.api.pdb

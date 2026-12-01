@@ -37,8 +37,12 @@ public class HotelService (IHotelRepo _repo): IHotelService
         var Hotel = await GetHotelById(id);
         if (Hotel == null)
         {
-           return false;
+            return false;
         }
         return await _repo.DeleteHotelAsync(Hotel);
+    }
+    public async Task<List<Hotel>> GetHotelByName(string name)
+    {
+        return await _repo.GetHotelByName(name);
     }
 }

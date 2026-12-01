@@ -12,4 +12,5 @@ public interface IHotelService
     Task<Hotel?> GetHotelById(int id);
     Task<Hotel> UpdateHotelAsync(int id, UpdateHoteldto dto);
     Task<bool> DeleteHotelAsync(int id);
+    Task<List<Hotel>> GetHotelByName(string name);
 }

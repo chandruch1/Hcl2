@@ -6,11 +6,12 @@
             <p class="text-muted mb-0">Manage registered hotels</p>
         </div>
 
-        <button class="btn btn-primary">
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addHotelModal">
             <i class="bi bi-plus-lg me-2"></i>
             Add Hotel
         </button>
     </div>
+    <app-add-hotel (hotel)="LoadHotels()"></app-add-hotel>
 
     <div class="card border-0 shadow-sm">
         <div class="card-header bg-white py-3">
@@ -38,7 +39,7 @@
                     </thead>
 
                     <tbody>
-                        @for (hotel of Hotels(); track hotel) {
+                        @for (hotel of Hotels(); track hotel.hotelId) {
                         <tr>
                             <td>{{ hotel.hotelId }}</td>
                             <td class="fw-semibold">{{ hotel.hotelName }}</td>
@@ -55,6 +56,11 @@
                                     <button class="btn btn-sm btn-outline-primary" (click)="OpenEditform(hotel)">
                                         <i class="bi bi-pencil-square"></i>
                                         Edit
+                                    </button>
+
+                                    <button class="btn btn-sm btn-outline-success" (click)="ViewHotel(hotel)">
+                                        <i class="bi bi-pencil-square"></i>
+                                        View
                                     </button>
 
                                     <button class="btn btn-sm btn-outline-danger" (click)="DeleteHotel(hotel.hotelId)">
@@ -75,6 +81,79 @@
                     </tbody>
 
                 </table>
+
+                @if (ViewPopup && SelectedViewHotel) {
+                <div class="modal d-block" tabindex="-1" style="background: rgba(0,0,0,0.5);">
+
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+
+                            <div class="modal-header">
+                                <h5 class="modal-title fw-bold">
+                                    <i class="bi bi-building me-2"></i>
+                                    Hotel Details
+                                </h5>
+
+                                <button type="button" class="btn-close" (click)="CloseViewHotel()">
+                                </button>
+                            </div>
+
+                            <div class="modal-body">
+
+                                <div class="card border-0 bg-light">
+                                    <div class="card-body">
+
+                                        <h5 class="fw-bold text-primary mb-3">
+                                            {{ SelectedViewHotel.hotelName }}
+                                        </h5>
+
+                                        <p><strong>Hotel ID:</strong>
+                                            {{ SelectedViewHotel.hotelId }}</p>
+
+                                        <p><strong>Owner:</strong>
+                                            {{ SelectedViewHotel.ownerName }}</p>
+
+                                        <p><strong>Email:</strong>
+                                            {{ SelectedViewHotel.hotelMail }}</p>
+
+                                        <p><strong>Phone:</strong>
+                                            {{ SelectedViewHotel.hotelPhoneNo }}</p>
+
+                                        <p><strong>Address:</strong>
+                                            {{ SelectedViewHotel.hotelAddress }}</p>
+
+                                        <hr>
+
+                                        <div class="row text-center">
+                                            <div class="col-6">
+                                                <h6 class="text-muted">Total Rooms</h6>
+                                                <h4>{{ SelectedViewHotel.totalRooms }}</h4>
+                                            </div>
+
+                                            <div class="col-6">
+                                                <h6 class="text-muted">Available Rooms</h6>
+                                                <h4 class="text-success">
+                                                    {{ SelectedViewHotel.availableRooms }}
+                                                </h4>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="modal-footer">
+                                <button class="btn btn-secondary" (click)="CloseViewHotel()">
+                                    Close
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                }
+
                 @if (Editpopup) {
                 <div class="modal d-block" tabindex="-1">
                     <div class="modal-dialog">

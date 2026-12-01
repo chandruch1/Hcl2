@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment.development';
-import { UpdateHotelDto } from '../../Features/admin/list-hotels/list-hotels';
+import { AddHotelDto, AddHotelResponse, UpdateHotelDto } from '../../Features/admin/list-hotels/list-hotels';
 
 @Injectable({
     providedIn : 'root'
@@ -21,5 +21,9 @@ export class Hotel {
     }
     DeleteHotel(id:number) : Observable<any>{
         return this.http.delete<any>(`${this.apiUrl}/${id}`);
+    }
+
+    AddHotel(data:AddHotelDto) : Observable<AddHotelResponse>{
+        return this.http.post<AddHotelResponse>(`${this.apiUrl}/hotel-add`,data);
     }
 }

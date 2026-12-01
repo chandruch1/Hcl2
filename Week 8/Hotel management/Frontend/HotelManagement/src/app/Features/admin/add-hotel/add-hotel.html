@@ -1,0 +1,90 @@
+
+<!-- Add Hotel Modal -->
+<div class="modal fade" id="addHotelModal" tabindex="-1"
+     aria-labelledby="addHotelModalLabel" aria-hidden="true">
+
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+
+      <form #hotelForm="ngForm" (ngSubmit)="AddHotel(hotelForm)" >
+
+        <!-- Header -->
+        <div class="modal-header">
+          <div>
+            <h5 class="modal-title fw-bold" id="addHotelModalLabel">
+              Add New Hotel
+            </h5>
+            <small class="text-muted">Enter hotel details</small>
+          </div>
+
+          <button type="button" class="btn-close"
+                  data-bs-dismiss="modal"></button>
+        </div>
+
+        <!-- Body -->
+        <div class="modal-body p-4">
+          <div class="row g-3">
+
+            <div class="col-md-6">
+              <label class="form-label">Hotel Name</label>
+              <input type="text" class="form-control" name="hotelName"  [(ngModel)]="NewHotel.hotelName"
+                     placeholder="Enter hotel name">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Owner Name</label>
+              <input type="text" class="form-control" name="ownerName" [(ngModel)]="NewHotel.ownerName"
+                     placeholder="Enter owner name">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Hotel Email</label>
+              <input type="email" class="form-control" name="hotelMail" [(ngModel)]="NewHotel.hotelMail"
+                     placeholder="Enter email address">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" name="hotelPhoneNo" [(ngModel)]="NewHotel.hotelPhoneNo"
+                     placeholder="Enter phone number">
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Hotel Address</label>
+              <textarea class="form-control" rows="2" name="hotelAddress" [(ngModel)]="NewHotel.hotelAddress"
+                        placeholder="Enter hotel address"></textarea>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Total Rooms</label>
+              <input type="number" class="form-control" name="totalRooms" [(ngModel)]="NewHotel.totalRooms"
+                     placeholder="Enter total rooms">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Available Rooms</label>
+              <input type="number" class="form-control" name="availableRooms"  [(ngModel)]="NewHotel.availableRooms"
+                     placeholder="Enter available rooms">
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary"
+                  data-bs-dismiss="modal">
+            Cancel
+          </button>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>
+            Add Hotel
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>

@@ -10,6 +10,7 @@ using Hotelmanagement.api.Services.Interfaces;
 using Hotelmanagement.api.Services.Services;
 using Hotelmanagement.api.Repositories.Interfaces;
 using Hotelmanagement.api.Repositories.Repositories;
+using Microsoft.OpenApi;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -77,17 +78,43 @@ builder.Services.AddAuthentication(options =>
 builder.Services.AddAuthorization();
 
 
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options =>
+{
+    options.AddDocumentTransformer((document, context, cancellationToken) =>
+    {
+        document.Components ??= new OpenApiComponents();
+
+        document.Components.SecuritySchemes ??=
+            new Dictionary<string, IOpenApiSecurityScheme>();
+
+        document.Components.SecuritySchemes["BearerAuth"] =
+            new OpenApiSecurityScheme
+            {
+                Type = SecuritySchemeType.Http,
+                Scheme = "bearer",
+                BearerFormat = "JWT",
+                Description = "Enter your JWT token"
+            };
+
+        return Task.CompletedTask;
+    });
+});
 
 var app = builder.Build();
 
 // Seeder
 await AdminSeeder.SeedAsync(app.Services);
 
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    app.MapScalarApiReference();
+
+    app.MapScalarApiReference(options =>
+    {
+        options
+            .AddPreferredSecuritySchemes("BearerAuth");
+    });
 }
 
 // CORS first

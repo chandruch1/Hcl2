@@ -2,6 +2,8 @@ import { Component, inject, signal ,OnInit } from '@angular/core';
 import { Hotel } from '../../../services/shared/hotel';
 import { FormsModule } from '@angular/forms';
 import { SafeResourceUrl } from '@angular/platform-browser';
+import { RouterOutlet } from '@angular/router';
+import { AddHotel } from '../add-hotel/add-hotel';
 
 export interface HotelsDto {
   hotelId: number;
@@ -9,6 +11,27 @@ export interface HotelsDto {
   ownerName: string;
   hotelMail: string;
   hotelPhoneNo: string;
+  hotelAddress: string;
+  totalRooms: number;
+  availableRooms: number;
+}
+
+export interface AddHotelDto{
+  hotelName : string,
+  hotelMail : string,
+  hotelPhoneNo : string,
+  availableRooms : Number,
+  totalRooms : Number,
+  hotelAddress : string,
+  ownerName : string
+}
+
+export interface AddHotelResponse {
+  hotelId: number;
+  hotelName: string;
+  ownerName: string;
+  hotelMail: string;
+  hotelPhoneNo: number;
   hotelAddress: string;
   totalRooms: number;
   availableRooms: number;
@@ -25,7 +48,7 @@ export interface UpdateHotelDto{
 }
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule, AddHotel],
   selector: 'app-list-hotels',
   styleUrl: './list-hotels.css',
   templateUrl: './list-hotels.html',
@@ -35,6 +58,18 @@ export class ListHotels {
   Hotels = signal<HotelsDto[]>([]);
   Editpopup = false;
   SelectedHotel : HotelsDto | null = null;
+  SelectedViewHotel : HotelsDto | null = null;
+  ViewPopup = false;
+
+  ViewHotel (Hotel : HotelsDto) : void{
+    this.SelectedViewHotel = Hotel;
+    this.ViewPopup=true;
+  }
+
+  CloseViewHotel():void{
+    this.ViewPopup=false;
+    this.SelectedViewHotel=null;
+  }
 
   OpenEditform(data : HotelsDto) : void{
     this.SelectedHotel =data;

@@ -49,6 +49,10 @@ public class HotelRepo(AppDbContext _context)  : IHotelRepo
     public async Task<bool> DeleteHotelAsync(Hotel hotel)
     {
         _context.Hotels.Remove(hotel);
-        return await _context.SaveChangesAsync()>0;
+        return await _context.SaveChangesAsync() > 0;
+    }
+    public async Task<List<Hotel>> GetHotelByName(string name)
+    {
+        return await _context.Hotels.Where(h => h.HotelName.StartsWith(name)).ToListAsync();
     }
 }
