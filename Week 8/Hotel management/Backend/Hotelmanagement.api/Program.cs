@@ -27,7 +27,9 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IAuthRepo, AuthRepo>();
 builder.Services.AddScoped<IJwtService, JwtServices>();
 builder.Services.AddScoped<IHotelRepo, HotelRepo>();
-builder.Services.AddScoped<IHotelService,HotelService>();
+builder.Services.AddScoped<IHotelService, HotelService>();
+builder.Services.AddScoped<IUserRepo, UserRepo>();
+builder.Services.AddScoped<IUserService, UserService>();
 
 //* Register controllers
 builder.Services.AddControllers();

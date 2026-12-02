@@ -1,0 +1,9 @@
+using Hotelmanagement.api.Data;
+using Hotelmanagement.api.Model;
+
+namespace Hotelmanagement.api.Repositories.Interfaces;
+
+public interface IUserRepo
+{
+    Task<List<User?>> ListUserAsync();
+}
