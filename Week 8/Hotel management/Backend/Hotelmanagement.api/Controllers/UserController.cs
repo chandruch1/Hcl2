@@ -1,3 +1,4 @@
+using Hotelmanagement.api.DTOs;
 using Hotelmanagement.api.Model;
 using Hotelmanagement.api.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
@@ -9,7 +10,7 @@ namespace Hotelmanagement.api.Controllers;
 public class UserController(IUserService _service) : ControllerBase
 {
     [HttpGet]
-    public async Task<List<User?>> ListUserAsync()
+    public async Task<List<UserDto>> ListUserAsync()
     {
         return await _service.ListUserAsync();
     }

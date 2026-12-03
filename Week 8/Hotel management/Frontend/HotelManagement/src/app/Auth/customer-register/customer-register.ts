@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { SafeResourceUrl } from '@angular/platform-browser';
-import { Register } from '../../services/customers/auth/register';
+import { Register } from '../../services/shared/register';
+
 
 export interface CustomerRegisterdto{
    UserName : string,
@@ -33,6 +33,7 @@ export class CustomerRegister {
   })
 
   CustomerRegister() : void {
+    
     if(this.registerForm.invalid){
       this.registerForm.markAllAsTouched();
       return;

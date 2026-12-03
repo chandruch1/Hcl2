@@ -43,6 +43,11 @@ export const routes: Routes = [
           import('./Features/admin/list-hotels/list-hotels')
             .then(m => m.ListHotels)
       },
+      {
+        path : 'customers',
+        loadComponent : ()=>
+          import('./Features/admin/list-customers/list-customers').then(m=>m.ListCustomers)
+      },
 
       {
         path: '',
