@@ -1,43 +1,92 @@
-
 <div class="container-fluid min-vh-100 d-flex justify-content-center align-items-center bg-light">
 
   <div class="card shadow border-0 rounded-4 p-4" style="width: 400px;">
 
     <div class="card-body">
 
-      <h3 class="text-center fw-bold mb-2">User Login</h3>
-      <p class="text-center text-muted mb-4">
-        Hotel Management System
-      </p>
+      @if (!showForgotPassword) {
 
-      <form [formGroup]="adminLoginForm" (ngSubmit)="adminLogin()">
+        <!-- LOGIN FORM -->
 
-        <div class="mb-3">
-          <label class="form-label">Email Address</label>
-          <input
-            type="email"
-            class="form-control"
-            placeholder="Enter your email"
-            formControlName="email">
+        <h3 class="text-center fw-bold mb-2">User Login</h3>
+        <p class="text-center text-muted mb-4">
+          Hotel Management System
+        </p>
+
+        <form [formGroup]="adminLoginForm" (ngSubmit)="adminLogin()">
+
+          <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control"
+              placeholder="Enter your email" formControlName="email">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control"
+              placeholder="Enter your password" formControlName="password">
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100"
+            [disabled]="adminLoginForm.invalid">
+            {{ Loginin ? 'Logging in...' : 'Login' }}
+          </button>
+
+        </form>
+
+        <div class="text-center mt-3">
+          <a href="javascript:void(0)"
+            (click)="showForgotPassword = true"
+            class="text-decoration-none">
+            Forgot Password?
+          </a>
         </div>
 
-        <div class="mb-3">
-          <label class="form-label">Password</label>
-          <input
-            type="password"
-            class="form-control"
-            placeholder="Enter your password"
-            formControlName="password">
+      } @else {
+
+        <!-- CHANGE PASSWORD FORM -->
+
+        <h3 class="text-center fw-bold mb-2">Change Password</h3>
+        <p class="text-center text-muted mb-4">
+          Reset your account password
+        </p>
+
+        <form [formGroup]="changePasswordForm" (ngSubmit)="changePassword()">
+
+          <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control"
+              placeholder="Enter your email" formControlName="email">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Old Password</label>
+            <input type="password" class="form-control"
+              placeholder="Enter old password" formControlName="oldPassword">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">New Password</label>
+            <input type="password" class="form-control"
+              placeholder="Enter new password" formControlName="newPassword">
+          </div>
+
+          <button type="submit" class="btn btn-success w-100"
+            [disabled]="changePasswordForm.invalid">
+            Change Password
+          </button>
+
+        </form>
+
+        <div class="text-center mt-3">
+          <a href="javascript:void(0)"
+            (click)="showForgotPassword = false"
+            class="text-decoration-none">
+            Back to Login
+          </a>
         </div>
 
-        <button
-          type="submit"
-          class="btn btn-primary w-100"
-          [disabled]="adminLoginForm.invalid">
-          {{ Loginin ? 'loginin....' : 'Login'}}
-        </button>
-
-      </form>
+      }
 
     </div>
   </div>

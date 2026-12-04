@@ -20,10 +20,31 @@ public class AuthService : IAuthService
         return exsist;
     }
     public async Task<User?> LoginAsync(UserLoginDto dto)
-
     {
-        var user = await _repo.LoginAsync(dto);
-        return user;
+        var user = await _repo.GetUserByEmailAsync(dto.Email);
+
+        if (user == null)
+            return null;
+
+        if (string.IsNullOrWhiteSpace(user.PasswordHash))
+            return null;
+
+        try
+        {
+            bool isValid = BCrypt.Net.BCrypt.Verify(
+                dto.PassWord,
+                user.PasswordHash
+            );
+
+            if (!isValid)
+                return null;
+
+            return user;
+        }
+        catch (BCrypt.Net.SaltParseException)
+        {
+            return null;
+        }
     }
     public async Task<bool> CustomerRegisterAsync(CustomerRegisterdto dto)
     {
@@ -35,5 +56,24 @@ public class AuthService : IAuthService
         };
         var res = await _repo.CustomerRegisterAsync(customer);
         return res;
+    }
+    public async Task<string> ChangePasswordAsync(PasswordChangeDto dto)
+    {
+        var user = await _repo.GetUserByEmailAsync(dto.Email);
+        if  (user == null)
+        {
+            return "User Not Found";
+        }
+        bool PasswordIsMatch = BCrypt.Net.BCrypt.Verify(dto.OldPassword, user.PasswordHash);
+        if  (!PasswordIsMatch)
+        {
+            return "Old password is incorrect";
+        }
+        user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.NewPassword);
+        bool updated = await _repo.UpdatePasswordAsync(user);
+        if (!updated)
+            return "Password update failed";
+
+        return "Password changed successfully";
     }
 }

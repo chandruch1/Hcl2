@@ -1,7 +1,7 @@
 import { Injectable , inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment.development';
-import { AdminLogindto, AdminLoginResponseDto } from '../../Auth/admin-login/admin-login';
+import { AdminLogindto, AdminLoginResponseDto, ChangePassworddto , ChangePasswordResponseDto } from '../../Auth/admin-login/admin-login';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -15,5 +15,8 @@ export class Auth {
     adminLogin(data:AdminLogindto) : Observable<AdminLoginResponseDto>{
         return this.http.post<AdminLoginResponseDto>(`${this.Url}/User-login`,data);
     }
-    
+
+    ChangePassword(data : ChangePassworddto) : Observable<ChangePasswordResponseDto>{
+        return this.http.post<ChangePasswordResponseDto>(`${this.Url}/change-password`,data);
+    } 
 }

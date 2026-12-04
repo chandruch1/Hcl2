@@ -63,4 +63,25 @@ public class AuthController : ControllerBase
         }
         return Ok(new{ message="Register Succesfully"});
     }
+
+    [HttpPost("change-password")]
+    public async Task<IActionResult> ChangePassword(
+        [FromBody] PasswordChangeDto dto)
+    {
+        if (!ModelState.IsValid)
+            return BadRequest(ModelState);
+
+        var result = await _services.ChangePasswordAsync(dto);
+
+        if (result == "User not found")
+            return NotFound(new { message = result });
+
+        if (result == "Old password is incorrect")
+            return BadRequest(new { message = result });
+
+        if (result == "Password update failed")
+            return StatusCode(500, new { message = result });
+
+        return Ok(new { message = result });
+    }
 }

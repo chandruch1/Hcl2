@@ -4,7 +4,6 @@ import { ReactiveFormsModule , FormControl, FormGroup, Validators } from '@angul
 import { Auth } from '../../services/admin/auth';
 import { Token } from '../../services/token';
 
-
 export interface AdminLogindto{
   email : string,
   password : string
@@ -13,6 +12,15 @@ export interface AdminLogindto{
 export interface AdminLoginResponseDto{
   token : string,
   role : string
+}
+export interface ChangePasswordResponseDto {
+  message: string;
+}
+
+export interface ChangePassworddto{
+  email : string,
+  oldPassword : string,
+  newPassword : string
 }
 
 @Component({
@@ -28,6 +36,7 @@ export class AdminLogin {
   TokenService = inject (Token);
   Router = inject(Router);
   Loginin = false;
+  showForgotPassword = false;
 
  adminLoginForm = new FormGroup({
   email: new FormControl('', {
@@ -39,6 +48,17 @@ export class AdminLogin {
     validators: [Validators.required],
     nonNullable: true
   })
+});
+
+changePasswordForm = new FormGroup({
+  email: new FormControl('', { validators :[
+    Validators.required,
+    Validators.email
+  ],nonNullable: true}),
+  oldPassword: new FormControl('',   { validators: [Validators.required],nonNullable:true}),
+  newPassword: new FormControl('', { validators: [
+    Validators.required
+  ],nonNullable : true})
 });
   adminLogin():void{
     if(this.adminLoginForm.invalid){
@@ -60,4 +80,22 @@ export class AdminLogin {
       }
     });
   }
-}
+
+  changePassword() : void {
+    if(this.changePasswordForm.invalid){
+      this.changePasswordForm.markAllAsTouched();
+      return;
+    }
+    const data : ChangePassworddto = this.changePasswordForm.getRawValue();
+    this.Authservice.ChangePassword(data).subscribe({
+      next : (Response)=>{
+        alert(Response);
+        this.Router.navigate(['User-login']);
+      },
+      error : (err)=>{
+        console.log(err);
+        alert(`Failed to change Password`);
+      }
+    });
+  }
+} 
