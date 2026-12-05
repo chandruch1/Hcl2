@@ -88,9 +88,10 @@ changePasswordForm = new FormGroup({
     }
     const data : ChangePassworddto = this.changePasswordForm.getRawValue();
     this.Authservice.ChangePassword(data).subscribe({
-      next : (Response)=>{
-        alert(Response);
-        this.Router.navigate(['User-login']);
+      next : (Response : ChangePasswordResponseDto)=>{
+        alert(Response.message);
+        this.changePasswordForm.reset();
+        this.showForgotPassword=false;
       },
       error : (err)=>{
         console.log(err);

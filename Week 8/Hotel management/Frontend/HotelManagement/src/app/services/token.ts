@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { AdminLoginResponseDto } from '../Auth/admin-login/admin-login';
+import { SafeResourceUrl } from '@angular/platform-browser';
 
 @Injectable({
   providedIn: 'root'
@@ -16,6 +17,10 @@ export class Token {
 
   getToken(): string | null {
     return sessionStorage.getItem(this.tokenKey);
+  }
+
+  getRole(): string | null {
+    return sessionStorage.getItem(this.Role);
   }
 
   clearSession(): void {
