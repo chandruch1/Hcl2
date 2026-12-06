@@ -5,6 +5,7 @@ using Hotelmanagement.api.Model;
 using Hotelmanagement.api.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Query;
 using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
 
@@ -16,34 +17,29 @@ public class AuthController : ControllerBase
 {
     private readonly IAuthService _services;
     private readonly IJwtService _JwtService;
-    public AuthController(IAuthService service,IJwtService jwtService)
+    private readonly IRefreshTokenService _refreshTokenService;
+    public AuthController(IAuthService service,IJwtService jwtService,IRefreshTokenService refreshTokenService)
     {
         _services = service;
-        _JwtService=jwtService;
+        _JwtService = jwtService;
+        _refreshTokenService = refreshTokenService;
     }
 
     [HttpPost("User-login")]
-    public async Task<ActionResult> UserLogin([FromBody] UserLoginDto dto)
+    [AllowAnonymous]
+    public async Task<IActionResult> Login(UserLoginDto dto)
     {
-        var exsist = await _services.UserExists(dto.Email);
-        if (!exsist)
+        var response = await _services.LoginAsync(dto);
+
+        if (response == null)
         {
-            return new ConflictObjectResult(new
+            return Unauthorized(new
             {
-                Message = "Please Register"
+                message = "Invalid email or password"
             });
         }
-        var user = await _services.LoginAsync(dto);
-        if (user == null)
-        {
-            return Unauthorized("Invalid email or password");
-        }
-        var token = _JwtService.GenerateToken(user);
-        return Ok(new
-        {
-            Token = token,
-            Role = user.Role.ToString()
-        });
+
+        return Ok(response);
     }
     [HttpPost("customer-Register")]
     public async Task<ActionResult> CustomerRegister([FromBody] CustomerRegisterdto dto)
@@ -83,5 +79,45 @@ public class AuthController : ControllerBase
             return StatusCode(500, new { message = result });
 
         return Ok(new { message = result });
+    }
+    [AllowAnonymous]
+    [HttpPost("refresh")]
+    public async Task<IActionResult> Refresh(
+        [FromBody] RefreshTokenDto dto)
+    {
+        var response = await _refreshTokenService
+            .RefreshAsync(dto.RefreshToken);
+
+        if (response == null)
+        {
+            return Unauthorized(new
+            {
+                message = "Invalid or expired refresh token"
+            });
+        }
+
+        return Ok(response);
+    }
+
+    [AllowAnonymous]
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout(
+        [FromBody] RefreshTokenDto dto)
+    {
+        var revoked = await _refreshTokenService
+            .RevokeAsync(dto.RefreshToken);
+
+        if (!revoked)
+        {
+            return BadRequest(new
+            {
+                message = "Refresh token is invalid or already revoked"
+            });
+        }
+
+        return Ok(new
+        {
+            message = "Logged out successfully"
+        });
     }
 }

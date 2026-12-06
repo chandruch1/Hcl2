@@ -30,6 +30,8 @@ builder.Services.AddScoped<IHotelRepo, HotelRepo>();
 builder.Services.AddScoped<IHotelService, HotelService>();
 builder.Services.AddScoped<IUserRepo, UserRepo>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IRefreshTokenRepo, RefreshTokenRepo>();
+builder.Services.AddScoped<IRefreshTokenService, RefreshTokenService>();
 
 //* Register controllers
 builder.Services.AddControllers();

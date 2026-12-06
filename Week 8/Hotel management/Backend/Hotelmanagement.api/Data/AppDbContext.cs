@@ -11,6 +11,7 @@ public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
 {  }
     public DbSet<User> Users { get; set; } = null!;
     public DbSet<Hotel> Hotels { get; set; } = null!;
+    public DbSet<RefreshToken> RefreshTokens { get; set; }
     //* Fluent Api
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

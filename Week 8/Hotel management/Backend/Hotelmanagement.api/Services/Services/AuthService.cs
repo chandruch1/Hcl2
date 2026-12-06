@@ -10,41 +10,38 @@ namespace Hotelmanagement.api.Services.Services;
 public class AuthService : IAuthService
 {
     private readonly IAuthRepo _repo;
-    public AuthService(IAuthRepo repo)
+    private readonly IRefreshTokenService  _refreshTokenService;
+    public AuthService(IAuthRepo repo,IRefreshTokenService  refreshTokenService)
     {
         _repo = repo;
+        _refreshTokenService = refreshTokenService;
     }
     public async Task<bool> UserExists(string email)
     {
         var exsist = await _repo.UserExistsAsync(email);
         return exsist;
     }
-    public async Task<User?> LoginAsync(UserLoginDto dto)
+    public async Task<AuthTokenResponseDto?> LoginAsync(UserLoginDto dto)
     {
+        // Find user using email
         var user = await _repo.GetUserByEmailAsync(dto.Email);
 
         if (user == null)
             return null;
 
-        if (string.IsNullOrWhiteSpace(user.PasswordHash))
+        // Verify password
+        bool isPasswordValid = BCrypt.Net.BCrypt.Verify(
+            dto.PassWord,
+            user.PasswordHash
+        );
+
+        if (!isPasswordValid)
             return null;
 
-        try
-        {
-            bool isValid = BCrypt.Net.BCrypt.Verify(
-                dto.PassWord,
-                user.PasswordHash
-            );
+        // Generate access token and refresh token
+        var response = await _refreshTokenService.CreateForUserAsync(user);
 
-            if (!isValid)
-                return null;
-
-            return user;
-        }
-        catch (BCrypt.Net.SaltParseException)
-        {
-            return null;
-        }
+        return response;
     }
     public async Task<bool> CustomerRegisterAsync(CustomerRegisterdto dto)
     {
