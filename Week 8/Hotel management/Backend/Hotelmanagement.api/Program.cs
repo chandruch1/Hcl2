@@ -76,7 +76,9 @@ builder.Services.AddAuthentication(options =>
 
         IssuerSigningKey = new SymmetricSecurityKey(
             Encoding.UTF8.GetBytes(jwtKey)
-        )
+        ),
+        // Remove the default 5-minute expiry tolerance
+        ClockSkew = TimeSpan.Zero
     };
 });
 builder.Services.AddAuthorization();

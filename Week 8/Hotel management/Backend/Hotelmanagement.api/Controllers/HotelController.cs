@@ -11,7 +11,7 @@ namespace Hotelmanagement.api.Controllers;
 [Route("api/hotel")]
 public class HotelController(IHotelService _service) : ControllerBase
 {
-    [AllowAnonymous]
+    [Authorize(Roles = "Admin")]
     [HttpGet]
     public async Task<ActionResult> GetHotelAsync()
     {
